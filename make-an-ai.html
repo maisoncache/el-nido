@@ -1862,12 +1862,12 @@ const FEELINGS = [
    Things to talk about. Each one gets a real answer and usually a question
    back, because a question is what keeps a conversation going.
    --------------------------------------------------------------------------- */
-/* Is it the birthday? A window rather than a single day, so a late night or
-   an early morning in any time zone cannot make the robot miss it. */
-const BDAY_MONTH = 12, BDAY_DAYS = [26, 27, 28];
+/* Is it the birthday? Read off the device's own clock, so it lands on the
+   right day wherever he happens to be. */
+const BDAY_MONTH = 12, BDAY_DAY = 27;
 function isBirthday() {
   const d = new Date();
-  return d.getMonth() + 1 === BDAY_MONTH && BDAY_DAYS.indexOf(d.getDate()) !== -1;
+  return d.getMonth() + 1 === BDAY_MONTH && d.getDate() === BDAY_DAY;
 }
 
 const TOPICS = [

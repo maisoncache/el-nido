@@ -483,12 +483,13 @@
   <script>
   /* A birthday banner, on the day only. Nameless on purpose: the site is
      public, and the page it links to says who it is for without saying a name.
-     To move it, change the month and days here. */
+     The date is read from the device's own clock, so it lands on the right day
+     wherever he is. birthday.html still opens any time, banner or no banner. */
   (function birthday() {
     "use strict";
-    const MONTH = 12, DAYS = [26, 27, 28];
+    const MONTH = 12, DAY = 27;
     const d = new Date();
-    if (d.getMonth() + 1 !== MONTH || DAYS.indexOf(d.getDate()) === -1) return;
+    if (d.getMonth() + 1 !== MONTH || d.getDate() !== DAY) return;
     const a = document.createElement("a");
     a.href = "birthday.html";
     a.setAttribute("aria-label", "A birthday surprise");
