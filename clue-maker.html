@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Safety lock: this page can only load things from this site. It cannot
+       contact any outside server, load any third-party script, embed anything,
+       or submit a form anywhere. Nothing here can phone home. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noai, noimageai">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="favicon.png" type="image/png">
+  <title>Secret Clue Maker</title>
+<style>
+  :root{ --bg:#1b1726; --panel:#f6f2e8; --card:#fffdf6; --ink:#241f33; --ink2:#6b6480;
+         --line:#d9cfba; --gold:#c8962a; --green:#1d8a62; }
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);
+    font-family:"Trebuchet MS","Segoe UI",system-ui,Arial,sans-serif;
+    background-image:radial-gradient(circle at 15% 8%, rgba(200,150,42,.14), transparent 44%),
+                     radial-gradient(circle at 85% 90%, rgba(29,138,98,.14), transparent 46%)}
+  .wrap{max-width:900px;margin:0 auto;padding:12px 14px 70px}
+  a.back{display:inline-block;color:#e7c782;text-decoration:none;font-weight:bold;
+    font-size:.9rem;line-height:1.4;padding:12px 2px}
+  .sheet{background:var(--panel);border-radius:20px;padding:16px}
+  h1{margin:2px 0 4px;font-size:1.5rem}
+  .sub{margin:0 0 14px;color:var(--ink2);font-size:.9rem;line-height:1.55}
+  .btn{font-family:inherit;font-size:.88rem;font-weight:bold;color:var(--ink);
+    background:var(--card);border:2px solid var(--line);border-radius:12px;
+    min-height:46px;padding:9px 15px;cursor:pointer}
+  .btn.go{background:var(--green);border-color:#146a4a;color:#fff}
+  .btn.gold{background:var(--gold);border-color:#9a7118;color:#231a05}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+  .note{background:#fff6e0;border:2px solid var(--gold);border-radius:13px;
+    padding:11px 13px;font-size:.88rem;line-height:1.6;margin:12px 0}
+  .note b{color:#6d4f0d}
+  .note ol{margin:7px 0 0;padding-left:20px}
+  .note li{margin-bottom:4px}
+
+  .clue{background:var(--card);border:2px solid var(--line);border-radius:15px;
+    padding:12px;margin-bottom:12px}
+  .clue .hd{display:flex;gap:9px;align-items:center;margin-bottom:8px}
+  .clue .no{background:var(--ink);color:#fff;border-radius:999px;width:30px;height:30px;
+    display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:.85rem;
+    flex:0 0 auto}
+  .clue .where{flex:1;font-size:.78rem;color:var(--ink2)}
+  .clue .where b{color:var(--ink);font-size:.86rem;display:block}
+  .clue input{width:100%;font-family:inherit;font-size:.95rem;padding:10px;min-height:46px;
+    border:2px solid var(--line);border-radius:11px;background:#fff;color:var(--ink)}
+  .glyphs{margin-top:10px;padding:12px 8px;background:#fff;border:2px dashed #cdc2a8;
+    border-radius:11px;text-align:center;line-height:0}
+  .glyphs svg{display:inline-block;vertical-align:middle;margin:3px 1px}
+  .glyphs .space{display:inline-block;width:20px}
+  .glyphs .brk{display:block;height:0}
+
+  /* ---------- what actually comes out of the printer ---------- */
+  .printonly{display:none}
+  @media print{
+    @page{ size:A4 portrait; margin:12mm; }
+    body{background:#fff;padding:0}
+    .wrap{max-width:none;padding:0}
+    .sheet{background:#fff;border-radius:0;padding:0}
+    .screenonly{display:none !important}
+    .printonly{display:block}
+    .pcard{page-break-inside:avoid;break-inside:avoid;border:3px dashed #999;border-radius:14px;
+      padding:14mm 8mm;margin-bottom:9mm;text-align:center}
+    .pcard .pno{font-size:11pt;letter-spacing:.3em;color:#777;margin-bottom:6mm;
+      text-transform:uppercase}
+    .pcard .pg{line-height:0}
+    .pcard .pg svg{display:inline-block;margin:2mm 1mm;vertical-align:middle}
+    .pcard .pen{margin-top:7mm;font-size:9pt;color:#aaa;font-style:italic}
+    .pdec{page-break-before:always;break-before:page}
+    .pdec h2{font-size:15pt;margin:0 0 2mm}
+    .pdec p{font-size:9.5pt;color:#555;margin:0 0 5mm}
+    .decgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3mm}
+    .decgrid div{text-align:center;border:1px solid #ddd;border-radius:3mm;padding:2mm 1mm}
+    .decgrid b{display:block;font-size:12pt}
+    .decgrid small{display:block;font-size:7.5pt;color:#888}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back screenonly" href="index.html">← Back to Pixel Planet</a>
+  <div class="sheet">
+    <div class="screenonly">
+      <h1>🔤 Secret Clue Maker</h1>
+      <p class="sub">Writes a treasure hunt in <b>Dottinish</b> — the alphabet invented right here.
+        Type the clues in English, print the cards, hide them. The only person who can read them
+        is somebody who knows the alphabet.</p>
+
+      <div class="note">
+        <b>For whoever is hiding them:</b>
+        <ol>
+          <li>Change any clue below to suit your house. Each one says where the <i>next</i> card is.</li>
+          <li>Press <b>Print the cards</b>. The English does not print — only the Dottinish.</li>
+          <li>Cut along the dashed lines. Hide card 2 where card 1 points, card 3 where card 2 points, and so on.</li>
+          <li>Hand over <b>card 1</b> to start. The last card leads to the real present.</li>
+          <li>The alphabet prints on the last page as a decoder, in case it is needed.
+            It is also in the <b>Dottinish</b> game under the printable scroll.</li>
+        </ol>
+      </div>
+
+      <div class="row" style="margin-bottom:13px">
+        <button class="btn gold" id="bPrint">🖨️ Print the cards</button>
+        <button class="btn" id="bReset">↺ Put the birthday clues back</button>
+        <button class="btn" id="bAdd">＋ Another clue</button>
+      </div>
+
+      <div id="clues"></div>
+
+      <p class="sub" style="margin-top:14px">Nothing here is saved or sent anywhere. Close the page
+        and it is gone, which is rather the point of a secret.</p>
+    </div>
+
+    <div class="printonly" id="printArea"></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ===========================================================================
+   The Dottinish alphabet, exactly as it is drawn in the Dottinish game — the
+   same path data, so a clue card and the game agree letter for letter. If the
+   alphabet is ever changed there, change it here too.
+   =========================================================================== */
+const GLYPH_PATHS = {
+  A: ["M58,18 C28,18 28,82 58,82", "M78,14 L78,86", "M58,50 L78,50"],
+  B: ["M30,18 L30,72 L66,72", "M78,72 L94,72"],
+  C: ["M26,26 L76,26 L76,44", "M26,26 L26,74 L60,74"],
+  D: ["M22,22 L22,78", "M22,22 L48,22", "M22,50 L44,50", "M22,78 L48,78", "M64,22 L64,78 L92,78"],
+  E: ["M38,14 L38,86", "M74,22 L38,52 L76,84"],
+  F: ["M82,24 L46,24 C24,24 24,58 48,58 L74,58", "M62,46 L48,58 L62,70"],
+  G: ["M30,16 L30,84", "M30,50 L68,50", "M68,16 L68,58 C68,76 82,80 90,70"],
+  H: ["M28,18 L28,68 L48,68", "M58,48 C58,72 84,72 84,48 L84,68"],
+  I: ["M30,82 L52,24 L74,82", "M39,60 L65,60", "M74,82 C88,74 88,56 74,50"],
+  J: ["M22,82 L22,46 L50,46 L50,26 L84,26 L84,62"],
+  K: ["M24,26 L24,74 L46,74", "M46,62 L60,44 L72,60 L88,38"],
+  L: ["M20,54 C20,36 40,36 40,54 C40,70 58,70 68,56 C78,42 90,44 96,54"],
+  M: ["M16,46 C24,22 40,22 48,44 C56,64 68,64 76,44", "M76,44 L84,88"],
+  N: ["M20,24 L20,82", "M32,54 C44,32 68,32 68,50 C68,64 48,64 48,50 C48,34 70,34 82,52 C88,62 93,60 96,50"],
+  O: ["M8,54 C16,42 26,42 32,52", "M60,28 C42,28 32,42 32,56 C32,72 44,84 60,84 C76,84 88,72 88,56 C88,42 78,28 60,28", "M88,52 L98,42"],
+  P: ["M22,66 C28,48 46,40 62,44 C76,48 86,58 96,52", "M22,66 L34,60"],
+  Q: ["M34,20 C20,50 28,80 52,80 C68,80 74,66 70,50"],
+  R: ["M20,40 C34,70 62,72 82,46"],
+  S: ["M18,40 L40,72 C56,60 74,40 88,18"],
+  T: ["M22,42 L44,64", "M44,42 L22,64", "M52,58 C62,46 70,60 78,48 L86,58 L96,44"],
+  U: ["M30,42 C24,70 50,84 68,68", "M60,24 L60,58", "M46,36 L74,36"],
+  V: ["M28,40 C22,68 48,84 68,68 C78,60 78,46 68,40", "M22,36 L82,36"],
+  W: ["M26,70 C20,56 36,50 42,60 C46,68 40,78 32,74", "M42,60 C60,44 78,38 96,36"],
+  X: ["M20,76 C14,62 30,54 38,64 C42,70 36,78 28,74", "M38,64 L52,68 L64,22 L76,68 L96,60"],
+  Y: ["M10,64 L34,64 C40,40 56,40 62,64 L94,64"],
+  Z: ["M16,74 L34,74", "M34,74 C50,56 66,50 84,54", "M72,40 L92,54 L74,68"]
+};
+const SOUNDS = { A:"Ben",B:"La",C:"X",D:"Wa",E:"Er",F:"Fa",G:"Exi",H:"Ma",I:"Tr",J:"Om",
+  K:"Kz",L:"Um",M:"En",N:"Pe",O:"Ooh",P:"Pss",Q:"Uf",R:"Ra",S:"Ta",T:"Xa",U:"Ul",
+  V:"Va",W:"Wuf",X:"Ly",Y:"Ll",Z:"Ef" };
+const ALPHA = Object.keys(GLYPH_PATHS);
+
+/* The starting hunt. Each clue says where the NEXT card is hidden. */
+const DEFAULT_CLUES = [
+  { where:"Hand this one over to start",      text:"GO AND LOOK WHERE THE BREAD GETS TOASTED" },
+  { where:"Hide by the toaster",              text:"NOW LOOK WHERE YOU CLEAN YOUR TEETH" },
+  { where:"Hide at the bathroom mirror",      text:"GOOD. NOW LOOK UNDER YOUR OWN PILLOW" },
+  { where:"Hide under his pillow",            text:"NEARLY THERE. LOOK WHERE THE COLD FOOD LIVES" },
+  { where:"Hide in the fridge",               text:"LAST ONE. LOOK WHERE YOU PLAY YOUR GAMES" },
+  { where:"Hide with the present",            text:"HAPPY BIRTHDAY. THIS ONE IS YOURS" }
+];
+let clues = DEFAULT_CLUES.map((c) => ({ where:c.where, text:c.text }));
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) =>
+  ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+/* One letter, as an SVG the right size for screen or for paper. */
+function glyphSVG(letter, px, stroke) {
+  const paths = GLYPH_PATHS[letter];
+  if (!paths) return "";
+  const d = paths.map((p) =>
+    '<path d="' + p + '" fill="none" stroke="#241f33" stroke-width="' + (stroke || 7) +
+    '" stroke-linecap="round" stroke-linejoin="round"/>').join("");
+  return '<svg width="' + px + '" height="' + px + '" viewBox="0 0 104 104" ' +
+         'role="img" aria-label="Dottinish letter ' + letter + '">' + d + "</svg>";
+}
+/* A whole line of writing. Spaces become gaps; anything that is not a letter
+   is simply left out, because Dottinish has no punctuation. */
+function writeDottinish(text, px, stroke) {
+  const up = String(text).toUpperCase();
+  let out = "", run = 0;
+  for (let i = 0; i < up.length; i++) {
+    const ch = up[i];
+    if (ch === " ") { out += '<span class="space"></span>'; run = 0; continue; }
+    if (GLYPH_PATHS[ch]) {
+      out += glyphSVG(ch, px, stroke);
+      if (++run >= 12) { out += '<span class="brk"></span>'; run = 0; }
+    }
+  }
+  return out || '<span style="line-height:1.4;color:#999;font-size:.85rem">(type something)</span>';
+}
+
+function render() {
+  const box = $("clues");
+  box.innerHTML = "";
+  clues.forEach((c, i) => {
+    const d = document.createElement("div");
+    d.className = "clue";
+    d.innerHTML =
+      '<div class="hd"><span class="no">' + (i + 1) + "</span>" +
+        '<span class="where"><b>' + esc(c.where) + "</b>" +
+        (i < clues.length - 1 ? "this card tells them where card " + (i + 2) + " is"
+                              : "this is the last card") + "</span>" +
+        '<button class="btn" data-del="' + i + '" style="min-height:40px;padding:6px 11px;font-size:.78rem"' +
+          (clues.length <= 2 ? " disabled" : "") + ' aria-label="Remove clue ' + (i + 1) + '">✕</button>' +
+      "</div>" +
+      '<input type="text" maxlength="90" value="' + esc(c.text) +
+        '" data-ix="' + i + '" aria-label="Clue ' + (i + 1) + ' in English">' +
+      '<div class="glyphs" id="g' + i + '">' + writeDottinish(c.text, 34, 7) + "</div>";
+    box.appendChild(d);
+  });
+  box.querySelectorAll("input[data-ix]").forEach((inp) => {
+    inp.addEventListener("input", () => {
+      const i = +inp.dataset.ix;
+      clues[i].text = inp.value;
+      $("g" + i).innerHTML = writeDottinish(inp.value, 34, 7);
+    });
+  });
+  box.querySelectorAll("[data-del]").forEach((b) => {
+    b.addEventListener("click", () => { clues.splice(+b.dataset.del, 1); render(); });
+  });
+}
+
+/* What the printer gets: big glyphs, no English, and the alphabet at the back. */
+function buildPrint() {
+  let h = "";
+  clues.forEach((c, i) => {
+    h += '<div class="pcard"><div class="pno">Clue ' + (i + 1) + "</div>" +
+         '<div class="pg">' + writeDottinish(c.text, 52, 6) + "</div>" +
+         '<div class="pen">✂ cut here</div></div>';
+  });
+  h += '<div class="pdec"><h2>The Dottinish alphabet</h2>' +
+       "<p>Only if it is needed. The same letters are in the Dottinish game, " +
+       "under the printable scroll.</p><div class=\"decgrid\">";
+  ALPHA.forEach((l) => {
+    h += "<div>" + glyphSVG(l, 40, 7) + "<b>" + l + "</b><small>" + SOUNDS[l] + "</small></div>";
+  });
+  h += "</div></div>";
+  $("printArea").innerHTML = h;
+}
+
+$("bPrint").addEventListener("click", () => { buildPrint(); window.print(); });
+$("bReset").addEventListener("click", () => {
+  clues = DEFAULT_CLUES.map((c) => ({ where:c.where, text:c.text })); render();
+});
+$("bAdd").addEventListener("click", () => {
+  clues.push({ where:"Hide this one somewhere", text:"KEEP GOING" }); render();
+});
+window.addEventListener("beforeprint", buildPrint);
+render();
+</script>
+</body>
+</html>

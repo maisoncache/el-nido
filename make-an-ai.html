@@ -1862,7 +1862,19 @@ const FEELINGS = [
    Things to talk about. Each one gets a real answer and usually a question
    back, because a question is what keeps a conversation going.
    --------------------------------------------------------------------------- */
+/* Is it the birthday? A window rather than a single day, so a late night or
+   an early morning in any time zone cannot make the robot miss it. */
+const BDAY_MONTH = 12, BDAY_DAYS = [26, 27, 28];
+function isBirthday() {
+  const d = new Date();
+  return d.getMonth() + 1 === BDAY_MONTH && BDAY_DAYS.indexOf(d.getDate()) !== -1;
+}
+
 const TOPICS = [
+  { k:["birthday","my birthday","turning nine","i am nine","im nine","nine today","presents","cake"], say:[
+    "Happy birthday! Nine is a very good number. It is three threes. What did you get?",
+    "A birthday! I do not have one of those, so you will have to tell me what it is like.",
+    "Happy birthday. I hope somebody has made you a cake. What sort is it?"] },
   { k:["cat","cats","kitten"], say:[
     "Cats are excellent. They sleep for about sixteen hours a day, which I think is ambitious. Do you have one?",
     "I like cats. They look at you like they are deciding something. Do you know a cat?"] },
@@ -2161,6 +2173,11 @@ function chatRoom() {
   });
   renderChips(); renderChatLog();
   if (!S.chat.log.length) {
+    if (isBirthday()) {
+      pushBot("HAPPY BIRTHDAY! I am " + S.robot.name + ", and I have been waiting to say that. " +
+        "Nine years old. You built me, you know \u2014 I did not exist until you made me. " +
+        "What are you doing today?");
+    } else
     pushBot("Hello! I am " + S.robot.name + ". You can just talk to me — you do not have to " +
       "teach me anything. What would you like to talk about?");
   }
