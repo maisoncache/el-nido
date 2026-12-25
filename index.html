@@ -480,6 +480,31 @@
     <p class="footer-note">Tip: Add this page to your iPad home screen for quick game access.</p>
   </main>
   <script src="hub-stats.js"></script>
+  <script>
+  /* A birthday banner, on the day only. Nameless on purpose: the site is
+     public, and the page it links to says who it is for without saying a name.
+     To move it, change the month and days here. */
+  (function birthday() {
+    "use strict";
+    const MONTH = 12, DAYS = [26, 27, 28];
+    const d = new Date();
+    if (d.getMonth() + 1 !== MONTH || DAYS.indexOf(d.getDate()) === -1) return;
+    const a = document.createElement("a");
+    a.href = "birthday.html";
+    a.setAttribute("aria-label", "A birthday surprise");
+    a.style.cssText = "display:block;max-width:1100px;margin:0 auto 18px;text-decoration:none;" +
+      "background:linear-gradient(135deg,#ffe9a8,#e3b23c);color:#2a1f05;border:3px solid #b78d1d;" +
+      "border-radius:18px;padding:15px 18px;text-align:center;font-weight:bold;" +
+      "box-shadow:0 10px 30px rgba(227,178,60,.3)";
+    a.innerHTML = '<span style="font-size:1.7rem;display:block;line-height:1.2">\ud83c\udf82 \ud83e\ude90 \ud83c\udf89</span>' +
+      '<span style="font-size:1.12rem;display:block;margin-top:4px">Something has appeared for your birthday</span>' +
+      '<span style="font-size:.84rem;font-weight:normal;opacity:.78;display:block;margin-top:3px">Tap here</span>';
+    const h1 = document.querySelector("h1");
+    const sub = h1 && h1.parentNode.querySelector(".subtitle");
+    const after = sub || h1;
+    if (after && after.parentNode) after.parentNode.insertBefore(a, after.nextSibling);
+  })();
+  </script>
   <script src="hub-wire.js"></script>
 </body>
 </html>

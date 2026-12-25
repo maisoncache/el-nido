@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Safety lock: this page can only load things from this site. It cannot
+       contact any outside server, load any third-party script, embed anything,
+       or submit a form anywhere. Nothing here can phone home.
+
+       This page deliberately carries no name. Everything on it says plainly
+       who it is for without putting a child's name on a page that anybody
+       with the link can open. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noai, noimageai">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="favicon.png" type="image/png">
+  <title>Happy Birthday</title>
+<style>
+  :root{ --bg:#0f1226; --panel:#f7f3e9; --card:#fffdf6; --ink:#211d31; --ink2:#6a6383;
+         --line:#d9cfba; --gold:#e3b23c; }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:#f3f0e6;overflow-x:hidden;
+    font-family:"Trebuchet MS","Segoe UI",system-ui,Arial,sans-serif}
+  canvas#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+  .wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:10px 14px 80px}
+  a.back{display:inline-block;color:#e7c782;text-decoration:none;font-weight:bold;
+    font-size:.9rem;line-height:1.4;padding:12px 2px}
+
+  .hero{text-align:center;padding:10px 10px 6px}
+  .candles{display:flex;gap:7px;justify-content:center;margin-bottom:6px;height:50px;align-items:flex-end}
+  .candle{width:9px;border-radius:3px;background:linear-gradient(180deg,#fff,#f0dede);position:relative}
+  .candle i{position:absolute;left:50%;top:-15px;transform:translateX(-50%);
+    width:11px;height:16px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+    background:radial-gradient(circle at 50% 70%,#fff6c4,#ffb627 55%,#ff7a18);
+    animation:flick 1.1s ease-in-out infinite;transform-origin:50% 100%}
+  .candle:nth-child(2n) i{animation-duration:1.5s}
+  .candle:nth-child(3n) i{animation-duration:.9s}
+  @keyframes flick{0%,100%{transform:translateX(-50%) scale(1) rotate(-2deg)}
+                   50%{transform:translateX(-50%) scale(1.14,1.22) rotate(3deg)}}
+  @media (prefers-reduced-motion:reduce){ .candle i{animation:none} }
+  .nine{font-size:clamp(5rem,25vw,10rem);font-weight:bold;line-height:.85;
+    background:linear-gradient(180deg,#ffe9a8,#e3b23c 55%,#c98a1d);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 6px 18px rgba(227,178,60,.35))}
+  .hero h1{margin:8px 0 3px;font-size:clamp(1.15rem,4.4vw,1.85rem)}
+  .hero .sub{margin:0;color:#b9b2d0;font-size:.93rem;line-height:1.6}
+
+  .sheet{background:var(--panel);color:var(--ink);border-radius:22px;padding:18px 16px;
+    margin-top:18px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  .sheet h2{margin:0 0 6px;font-size:1.18rem}
+  .sheet p{line-height:1.65;font-size:.95rem}
+  .quiet{color:var(--ink2)}
+
+  .secret{background:#fffaef;border:3px dashed #d9bf7a;border-radius:16px;
+    padding:14px 10px;text-align:center;line-height:0;margin:10px 0}
+  .secret svg{display:inline-block;margin:3px 2px;vertical-align:middle}
+  .reveal{margin-top:11px;font-size:1.05rem;font-weight:bold;line-height:1.5;display:none;text-align:center}
+  .reveal.show{display:block;animation:pop .45s ease}
+  @keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+  .btn{font-family:inherit;font-size:.9rem;font-weight:bold;color:var(--ink);
+    background:var(--card);border:2px solid var(--line);border-radius:13px;
+    min-height:48px;padding:10px 16px;cursor:pointer;display:inline-flex;
+    align-items:center;justify-content:center;text-decoration:none}
+  .btn.gold{background:var(--gold);border-color:#b78d1d;color:#2a1f05}
+  .row{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}
+
+  .big{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));margin:14px 0}
+  .big div{background:var(--card);border:2px solid var(--line);border-radius:15px;
+    padding:13px 10px;text-align:center}
+  .big b{display:block;font-size:2rem;line-height:1.05;color:#8a6a12}
+  .big span{font-size:.79rem;color:var(--ink2);line-height:1.35;display:block;margin-top:3px}
+
+  .wall{display:grid;gap:7px;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));margin-top:10px}
+  .wall a{background:var(--card);border:2px solid var(--line);border-radius:11px;
+    padding:8px 9px;text-decoration:none;color:var(--ink);display:block;min-height:48px}
+  .wall b{display:block;font-size:.83rem;line-height:1.2}
+  .wall span{font-size:.69rem;color:var(--ink2)}
+
+  .made{background:#fff;border:2px solid var(--line);border-radius:15px;padding:13px;margin:11px 0}
+  .made h3{margin:0 0 5px;font-size:1rem}
+  .made p{margin:0;font-size:.9rem;line-height:1.65;color:var(--ink2)}
+  .made p b{color:var(--ink)}
+
+  .cert{background:#fffdf4;color:#241f33;border:10px double var(--gold);border-radius:8px;
+    padding:26px 20px;text-align:center}
+  .cert .crest{font-size:2.6rem;line-height:1}
+  .cert .kicker{font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;
+    color:#8a6a12;margin:8px 0 3px}
+  .cert h3{margin:2px 0 8px;font-size:clamp(1.15rem,3.8vw,1.6rem);line-height:1.25}
+  .cert .line{height:2px;background:var(--gold);width:62%;margin:11px auto;opacity:.5}
+  .cert .body{font-size:.92rem;line-height:1.8;max-width:470px;margin:0 auto}
+  .cert .body b{color:#6d4f0d}
+  .cert .sig{display:flex;gap:14px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+  .cert .sig div{font-size:.73rem;color:#7a7390;border-top:2px solid #cfc3a5;
+    padding-top:5px;min-width:152px}
+
+  @media print{
+    @page{ size:A4 portrait; margin:14mm; }
+    body{background:#fff;color:#000}
+    canvas#sky,.noprint{display:none !important}
+    .wrap{max-width:none;padding:0}
+    .sheet{box-shadow:none;background:#fff;padding:0;margin:0;border-radius:0}
+    .cert{page-break-inside:avoid;break-inside:avoid;border-color:#b9900f}
+  }
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="wrap">
+  <a class="back noprint" href="index.html">← Back to Pixel Planet</a>
+
+  <div class="hero noprint">
+    <div class="candles" id="candles" aria-hidden="true"></div>
+    <div class="nine">9</div>
+    <h1>Happy Birthday to the Architect of Dot</h1>
+    <p class="sub">Inventor of an alphabet · Founder of the 52nd state<br>Chief Designer of Pixel Planet</p>
+  </div>
+
+  <div class="sheet noprint">
+    <h2>🔤 A message only you can read</h2>
+    <p class="quiet" style="margin-top:0">This is written in your alphabet. Nobody else on Earth
+      can read it, because you are the one who made the key.</p>
+    <div class="secret" id="secret"></div>
+    <div class="row"><button class="btn gold" id="bReveal">I have read it</button></div>
+    <div class="reveal" id="reveal">“HAPPY BIRTHDAY FROM EVERYONE ON PIXEL PLANET”</div>
+  </div>
+
+  <div class="sheet noprint">
+    <h2>📦 Look what you made</h2>
+    <p class="quiet" style="margin-top:0">Not a list of games somebody gave you. A list of things
+      that did not exist until you thought of them.</p>
+    <div class="big">
+      <div><b id="nGames">0</b><span>games on the hub</span></div>
+      <div><b>26</b><span>letters in an alphabet you invented</span></div>
+      <div><b>1</b><span>country, with its own language</span></div>
+      <div><b>15</b><span>worlds you can land on</span></div>
+    </div>
+
+    <div class="made">
+      <h3>🪐 The Land of Dot</h3>
+      <p>The <b>52nd state</b>. Not shaped like a dot — called Dot because it is small.
+        Made by <b>lava that turned into rock</b>, nearly all grass, only <b>2% forest</b>,
+        and home to the <b>tallest tower in the world</b>. It has its own writing.
+        You made all of that up, and then kept it the same every time afterwards,
+        which is the hard part.</p>
+    </div>
+    <div class="made">
+      <h3>🚀 The Voyager canon</h3>
+      <p>Voyager 1 and 2 are real. <b>Voyager 3 builds aliens, Voyager 4 is the Prototype,
+        Voyager 5 builds the city.</b> You corrected that fourth one when it had been written
+        down wrong, and you were right. Four Etra organs, extreme heat, Mercury the
+        second-densest planet. That is a canon, and you keep it straight.</p>
+    </div>
+    <div class="made">
+      <h3>🤖 The things you asked for</h3>
+      <p>A planetarium you can draw your own constellations into. A cartoon studio.
+        A detective agency. A real AI you teach to see, to talk and to find its way —
+        and a robot who will talk to you whenever you like.
+        <b>Every one of those started as a sentence you said out loud.</b></p>
+    </div>
+
+    <h2 style="margin-top:16px">Every single one</h2>
+    <div class="wall" id="wall"></div>
+  </div>
+
+  <div class="sheet">
+    <div class="cert">
+      <div class="crest">🪐</div>
+      <div class="kicker">Pixel Planet</div>
+      <h3>Chief Designer &amp; Architect of Dot</h3>
+      <div class="line"></div>
+      <div class="body">
+        This certifies that the holder, <b>nine years old</b> as of today, is the inventor of the
+        <b>Dottinish alphabet</b> of 26 letters, the founder of the <b>Land of Dot</b>,
+        the keeper of the <b>Voyager canon</b>, and the designer of <b id="certN">36</b> games —
+        every one of which began as an idea he had and said out loud.
+        <br><br>Awarded with considerable respect.
+      </div>
+      <div class="sig">
+        <div>Signed, the grown-up who built them</div>
+        <div id="certDate">Today</div>
+      </div>
+    </div>
+    <div class="row noprint" style="margin-top:13px">
+      <button class="btn gold" id="bPrint">🖨️ Print the certificate</button>
+      <a class="btn" href="clue-maker.html">🔤 Secret Clue Maker</a>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* The alphabet, exactly as the Dottinish game draws it. Same path data, so
+   this page and that game agree letter for letter. */
+const GLYPH_PATHS = {
+  A:["M58,18 C28,18 28,82 58,82","M78,14 L78,86","M58,50 L78,50"],
+  B:["M30,18 L30,72 L66,72","M78,72 L94,72"],
+  C:["M26,26 L76,26 L76,44","M26,26 L26,74 L60,74"],
+  D:["M22,22 L22,78","M22,22 L48,22","M22,50 L44,50","M22,78 L48,78","M64,22 L64,78 L92,78"],
+  E:["M38,14 L38,86","M74,22 L38,52 L76,84"],
+  F:["M82,24 L46,24 C24,24 24,58 48,58 L74,58","M62,46 L48,58 L62,70"],
+  G:["M30,16 L30,84","M30,50 L68,50","M68,16 L68,58 C68,76 82,80 90,70"],
+  H:["M28,18 L28,68 L48,68","M58,48 C58,72 84,72 84,48 L84,68"],
+  I:["M30,82 L52,24 L74,82","M39,60 L65,60","M74,82 C88,74 88,56 74,50"],
+  J:["M22,82 L22,46 L50,46 L50,26 L84,26 L84,62"],
+  K:["M24,26 L24,74 L46,74","M46,62 L60,44 L72,60 L88,38"],
+  L:["M20,54 C20,36 40,36 40,54 C40,70 58,70 68,56 C78,42 90,44 96,54"],
+  M:["M16,46 C24,22 40,22 48,44 C56,64 68,64 76,44","M76,44 L84,88"],
+  N:["M20,24 L20,82","M32,54 C44,32 68,32 68,50 C68,64 48,64 48,50 C48,34 70,34 82,52 C88,62 93,60 96,50"],
+  O:["M8,54 C16,42 26,42 32,52","M60,28 C42,28 32,42 32,56 C32,72 44,84 60,84 C76,84 88,72 88,56 C88,42 78,28 60,28","M88,52 L98,42"],
+  P:["M22,66 C28,48 46,40 62,44 C76,48 86,58 96,52","M22,66 L34,60"],
+  Q:["M34,20 C20,50 28,80 52,80 C68,80 74,66 70,50"],
+  R:["M20,40 C34,70 62,72 82,46"],
+  S:["M18,40 L40,72 C56,60 74,40 88,18"],
+  T:["M22,42 L44,64","M44,42 L22,64","M52,58 C62,46 70,60 78,48 L86,58 L96,44"],
+  U:["M30,42 C24,70 50,84 68,68","M60,24 L60,58","M46,36 L74,36"],
+  V:["M28,40 C22,68 48,84 68,68 C78,60 78,46 68,40","M22,36 L82,36"],
+  W:["M26,70 C20,56 36,50 42,60 C46,68 40,78 32,74","M42,60 C60,44 78,38 96,36"],
+  X:["M20,76 C14,62 30,54 38,64 C42,70 36,78 28,74","M38,64 L52,68 L64,22 L76,68 L96,60"],
+  Y:["M10,64 L34,64 C40,40 56,40 62,64 L94,64"],
+  Z:["M16,74 L34,74","M34,74 C50,56 66,50 84,54","M72,40 L92,54 L74,68"]
+};
+const GAMES = [
+  { nm: "The Space Out There", tag: "Astronomy Explorer", u: "https://the-space-out-there-qcnrb5.v2.appdeploy.ai/", ext: true },
+  { nm: "Playground Dash", tag: "Action Platformer", u: "playground-dash.html" },
+  { nm: "Brain Quest", tag: "Quiz Challenge", u: "brain-quest.html" },
+  { nm: "Melody Maker", tag: "Music Composer", u: "melody-maker.html" },
+  { nm: "Starlight", tag: "Music Player", u: "starlight.html" },
+  { nm: "Legendary Pets", tag: "Pet Collection", u: "pets.html" },
+  { nm: "Carods", tag: "Board Game", u: "carods.html" },
+  { nm: "Lost Library", tag: "Cozy Sorting", u: "library.html" },
+  { nm: "Chess", tag: "Strategy", u: "chess.html" },
+  { nm: "World", tag: "Decorating", u: "dot-world.html" },
+  { nm: "Planet Lab", tag: "Space Builder", u: "planets.html" },
+  { nm: "Planet House", tag: "Space Homestead", u: "planet-house.html" },
+  { nm: "Potion Lab", tag: "Mixing & Discovery", u: "potion-lab.html" },
+  { nm: "Country Maker", tag: "Nation Builder", u: "country-maker.html" },
+  { nm: "Space Explorer", tag: "Exploration", u: "space-explorer.html" },
+  { nm: "Game of Life", tag: "Board Game", u: "life.html" },
+  { nm: "The Game of Flight", tag: "Geography Guessing", u: "flight.html" },
+  { nm: "Block World", tag: "Mine & Build", u: "blocks.html" },
+  { nm: "Planet Tycoon", tag: "Tycoon Builder", u: "tycoon.html" },
+  { nm: "Fruit Merge", tag: "Merge Puzzle", u: "fruit-merge.html" },
+  { nm: "Space Shuttle Builder", tag: "Mine & Build", u: "shuttle.html" },
+  { nm: "Spinning Wheel", tag: "Decider & Guessing", u: "wheel.html" },
+  { nm: "Spot in the Dark", tag: "Hidden Objects", u: "spot-dark.html" },
+  { nm: "Planet Crafter", tag: "Terraforming", u: "terraform.html" },
+  { nm: "Grand Tour", tag: "Space Flight", u: "grand-tour.html" },
+  { nm: "Make an AI", tag: "Robot Brain", u: "make-an-ai.html" },
+  { nm: "Make a Cartoon", tag: "Animation Studio", u: "cartoon.html" },
+  { nm: "The Lost & Found Detective Agency", tag: "Mystery", u: "mystery.html" },
+  { nm: "Night Sky", tag: "Planetarium", u: "night-sky.html" },
+  { nm: "Voyager: Operation Alien City", tag: "Sci-Fi Colony Builder", u: "alien-city.html" },
+  { nm: "Contraption", tag: "Physics Puzzle", u: "contraption.html" },
+  { nm: "Game Maker", tag: "Make Your Own Games", u: "gamemaker.html" },
+  { nm: "Dottinish", tag: "Learn a Language", u: "dottinish.html" },
+  { nm: "Antarctic Star-Map", tag: "Space & Geography", u: "starmap.html" },
+  { nm: "Caf\u00e9", tag: "Cooking & Serving", u: "cafe.html" },
+  { nm: "Doodle Pad", tag: "Drawing & Stamps", u: "draw.html" },
+  { nm: "World Quiz", tag: "Country Challenge", u: "world-quiz.html" },
+];
+const $ = (id) => document.getElementById(id);
+
+function glyph(l, px) {
+  const paths = GLYPH_PATHS[l];
+  if (!paths) return "";
+  return '<svg width="' + px + '" height="' + px + '" viewBox="0 0 104 104" role="img" ' +
+    'aria-label="Dottinish letter ' + l + '">' +
+    paths.map((d) => '<path d="' + d + '" fill="none" stroke="#3a3250" stroke-width="7" ' +
+      'stroke-linecap="round" stroke-linejoin="round"/>').join("") + "</svg>";
+}
+function writeIt(text, px) {
+  let out = "";
+  String(text).toUpperCase().split("").forEach((ch) => {
+    if (ch === " ") {
+      out += '<span style="display:inline-block;width:' + Math.round(px * 0.55) + 'px"></span>';
+      return;
+    }
+    if (GLYPH_PATHS[ch]) out += glyph(ch, px);
+  });
+  return out;
+}
+$("secret").innerHTML = writeIt("HAPPY BIRTHDAY FROM EVERYONE ON PIXEL PLANET", 32);
+$("bReveal").addEventListener("click", () => {
+  $("reveal").classList.add("show");
+  $("bReveal").disabled = true;
+  burst();
+});
+
+/* nine candles, one for each year */
+const cbox = $("candles");
+for (let i = 0; i < 9; i++) {
+  const c = document.createElement("span");
+  c.className = "candle";
+  c.innerHTML = "<i></i>";
+  c.style.height = (24 + (i % 3) * 5) + "px";
+  cbox.appendChild(c);
+}
+
+/* everything he has made, read off the hub itself */
+const wall = $("wall");
+GAMES.forEach((g) => {
+  const a = document.createElement("a");
+  a.href = g.u;
+  /* One of them lives on another site. It opens in its own tab and is marked,
+     so leaving Pixel Planet is never a surprise. */
+  if (g.ext) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+  const b = document.createElement("b"); b.textContent = g.nm;
+  const s = document.createElement("span");
+  s.textContent = g.tag + (g.ext ? " \u2197" : "");
+  a.appendChild(b); a.appendChild(s);
+  wall.appendChild(a);
+});
+$("nGames").textContent = GAMES.length;
+$("certN").textContent = GAMES.length;
+$("certDate").textContent = new Date().toLocaleDateString(undefined,
+  { day: "numeric", month: "long", year: "numeric" });
+
+/* a quiet starfield, and confetti once the secret has been read */
+const cv = $("sky"), g = cv.getContext("2d");
+let W = 0, H = 0, stars = [], bits = [];
+function size() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = cv.width = Math.floor(innerWidth * dpr);
+  H = cv.height = Math.floor(innerHeight * dpr);
+  stars = [];
+  for (let i = 0; i < 150; i++) {
+    stars.push({ x: Math.random() * W, y: Math.random() * H,
+      r: Math.random() * 1.7 + 0.5, t: Math.random() * 7 });
+  }
+}
+const COLS = ["#e3b23c", "#e0699a", "#4fd1a5", "#6ea8f0", "#fff2c4"];
+function burst() {
+  for (let i = 0; i < 90; i++) {
+    bits.push({ x: W / 2 + (Math.random() - 0.5) * W * 0.5, y: H * 0.3,
+      vx: (Math.random() - 0.5) * 7, vy: Math.random() * -8 - 2,
+      s: 4 + Math.random() * 6, a: Math.random() * 7, va: (Math.random() - 0.5) * 0.3,
+      c: COLS[Math.floor(Math.random() * COLS.length)], life: 1 });
+  }
+}
+function frame() {
+  g.clearRect(0, 0, W, H);
+  const t = Date.now() / 900;
+  stars.forEach((s) => {
+    const a = 0.3 + 0.45 * (0.5 + 0.5 * Math.sin(t + s.t));
+    g.fillStyle = "rgba(255,255,255," + a.toFixed(2) + ")";
+    g.beginPath(); g.arc(s.x, s.y, s.r, 0, 7); g.fill();
+  });
+  for (let i = bits.length - 1; i >= 0; i--) {
+    const b = bits[i];
+    b.x += b.vx; b.y += b.vy; b.vy += 0.22; b.a += b.va; b.life -= 0.006;
+    if (b.life <= 0 || b.y > H + 40) { bits.splice(i, 1); continue; }
+    g.save(); g.translate(b.x, b.y); g.rotate(b.a);
+    g.globalAlpha = Math.max(0, Math.min(1, b.life));
+    g.fillStyle = b.c; g.fillRect(-b.s / 2, -b.s / 2, b.s, b.s * 0.6);
+    g.restore();
+  }
+  g.globalAlpha = 1;
+  requestAnimationFrame(frame);
+}
+addEventListener("resize", size);
+size(); frame();
+
+$("bPrint").addEventListener("click", () => window.print());
+</script>
+</body>
+</html>
