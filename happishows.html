@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- HappiShows is deliberately locked to local, same-origin resources. Uploaded
+       images, videos and PDFs are read back as temporary browser-only blob URLs. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
+  <meta name="robots" content="noai, noimageai">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b0a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="HappiShows">
+  <link rel="icon" href="happishows-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="happishows-icon.svg">
+  <link rel="stylesheet" href="happishows.css?v=20261226-play">
+  <title>HappiShows — Pixel Planet</title>
+</head>
+<body>
+  <div class="brand-intro" id="brand-intro" role="dialog" aria-modal="true" aria-label="HappiShows opening animation">
+    <div class="intro-glow" aria-hidden="true"></div>
+    <div class="intro-logo" aria-hidden="true">
+      <svg viewBox="0 0 720 170" focusable="false">
+        <g transform="translate(18 22)">
+          <circle cx="64" cy="64" r="58" fill="#65f25b"/>
+          <circle cx="43" cy="55" r="7" fill="#080b0a"/>
+          <circle cx="85" cy="55" r="7" fill="#080b0a"/>
+          <path d="M34 76c7 20 18 29 30 29s23-9 30-29" fill="none" stroke="#080b0a" stroke-width="9" stroke-linecap="round"/>
+        </g>
+        <text x="156" y="112" fill="#65f25b" font-family="Trebuchet MS, Segoe UI, Arial, sans-serif" font-size="84" font-weight="900" letter-spacing="-5">HappiShows</text>
+      </svg>
+    </div>
+    <div class="intro-smile" aria-hidden="true">
+      <svg viewBox="0 0 220 220" focusable="false">
+        <circle cx="110" cy="110" r="96" fill="#65f25b"/>
+        <circle cx="76" cy="94" r="12" fill="#080b0a"/>
+        <circle cx="144" cy="94" r="12" fill="#080b0a"/>
+        <path d="M62 126c11 33 29 48 48 48s37-15 48-48" fill="none" stroke="#080b0a" stroke-width="15" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <button class="intro-skip" id="intro-skip" type="button">Skip intro</button>
+  </div>
+
+  <div class="app-shell" id="app-shell" hidden>
+    <a class="skip-link" href="#main-view">Skip to content</a>
+    <header class="topbar" id="topbar" hidden>
+      <button class="wordmark" type="button" data-route="home" aria-label="HappiShows home">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="21" fill="#65f25b"/>
+          <circle cx="17" cy="21" r="2.7" fill="#080b0a"/>
+          <circle cx="31" cy="21" r="2.7" fill="#080b0a"/>
+          <path d="M14 27c3 7 6 10 10 10s7-3 10-10" fill="none" stroke="#080b0a" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <span>HappiShows</span>
+      </button>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <button type="button" data-route="home">Home</button>
+        <button type="button" data-route="movies">Movies</button>
+        <button type="button" data-route="series">Series</button>
+        <button type="button" data-route="studio">My Studio</button>
+      </nav>
+      <div class="top-actions">
+        <a class="hub-button" href="index.html" aria-label="Return to Pixel Planet">← <span>Pixel Planet</span></a>
+        <button class="profile-chip" id="profile-chip" type="button" data-route="profile" aria-label="Open profile"></button>
+      </div>
+    </header>
+
+    <main id="main-view" tabindex="-1"></main>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Main navigation" hidden>
+      <button type="button" data-route="home"><span aria-hidden="true">⌂</span>Home</button>
+      <button type="button" data-route="movies"><span aria-hidden="true">▶</span>Movies</button>
+      <button type="button" data-route="series"><span aria-hidden="true">▤</span>Series</button>
+      <button type="button" data-route="studio"><span aria-hidden="true">＋</span>Studio</button>
+      <button type="button" data-route="profile"><span aria-hidden="true">●</span>Profile</button>
+    </nav>
+  </div>
+
+  <div class="modal-layer" id="modal-layer" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="happishows.js?v=20261226-play"></script>
+</body>
+</html>

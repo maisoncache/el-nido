@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">HappiShows smiley</title>
+  <desc id="desc">A bright green smiling face on a charcoal background.</desc>
+  <rect width="128" height="128" rx="30" fill="#080b0a"/>
+  <circle cx="64" cy="64" r="47" fill="#65f25b"/>
+  <circle cx="47" cy="54" r="6" fill="#080b0a"/>
+  <circle cx="81" cy="54" r="6" fill="#080b0a"/>
+  <path d="M39 72c6 16 16 23 25 23s19-7 25-23" fill="none" stroke="#080b0a" stroke-width="8" stroke-linecap="round"/>
+  <path d="M96 26l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#eaff76"/>
+</svg>
