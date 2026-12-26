@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noai, noimageai">
+  <meta name="theme-color" content="#fff3c8">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="birthday-vault.css">
+  <script src="birthday-vault.js" defer></script>
+  <title>The Birthday Vault · Pixel Planet</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="hub-link" href="index.html"><span aria-hidden="true">←</span> Pixel Planet</a>
+    <div class="settings" aria-label="Game settings">
+      <button type="button" id="sound" aria-pressed="false">Sound off</button>
+      <button type="button" id="timer" aria-pressed="false">Timer off</button>
+      <output id="clock" aria-label="Time played" hidden>0:00</output>
+    </div>
+  </header>
+
+  <main id="view">
+    <noscript><p>Enable JavaScript to play the Birthday Vault.</p></noscript>
+  </main>
+
+  <footer class="footer">
+    <details id="note-settings">
+      <summary>Grown-up setup</summary>
+      <form id="note-form">
+        <label for="birthday-note">Message inside the vault</label>
+        <p id="note-help">Your message is saved in this browser. Set it up on the device the birthday kid will play on.</p>
+        <textarea id="birthday-note" maxlength="700" rows="5" aria-describedby="note-help"></textarea>
+        <div class="form-actions">
+          <button type="submit" class="button small">Save birthday message</button>
+          <span id="note-status" role="status"></span>
+        </div>
+      </form>
+    </details>
+    <button type="button" class="text-button" id="reset" hidden>Start over</button>
+  </footer>
+
+  <template id="intro">
+    <section class="intro">
+      <div class="intro-copy">
+        <p class="label"><span class="pip" aria-hidden="true"></span> Birthday mission</p>
+        <h1>The<br>Birthday<br><em>Vault</em></h1>
+        <p class="intro-blurb">Five locks, four clues, and a surprise made just for you.</p>
+        <button type="button" class="button start">Start cracking <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="illustration" aria-hidden="true">
+        <span class="spark spark-one">✦</span><span class="spark spark-two">✧</span>
+        <span class="spark spark-three">✦</span><span class="spark spark-four">✷</span>
+        <div class="vault-machine">
+          <i class="bolt bolt-tl"></i><i class="bolt bolt-tr"></i>
+          <i class="bolt bolt-bl"></i><i class="bolt bolt-br"></i>
+          <div class="door-ring"><div class="dial"><span>✦</span></div></div>
+          <div class="handle"></div>
+          <div class="machine-lights"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <template id="board">
+    <div class="game-layout">
+      <section class="panel puzzle-panel" aria-labelledby="puzzle-title">
+        <div class="puzzle-heading">
+          <p class="label step-label"></p>
+          <h1 id="puzzle-title" tabindex="-1"></h1>
+          <p class="instruction"></p>
+        </div>
+        <div class="puzzle-body"></div>
+      </section>
+      <aside class="panel progress-panel" aria-labelledby="progress-title">
+        <h2 id="progress-title">The vault locks</h2>
+        <ol class="lock-list"></ol>
+        <h2 id="clues-title">Your clue pieces</h2>
+        <ul class="clue-list" aria-labelledby="clues-title"></ul>
+      </aside>
+    </div>
+  </template>
+
+  <template id="answer-actions">
+    <div class="feedback" role="status"></div>
+    <div class="form-actions">
+      <button type="submit" class="button check">Check the lock <span aria-hidden="true">→</span></button>
+      <button type="button" class="button secondary hint-button">Get a hint</button>
+    </div>
+    <div class="hint" aria-live="polite" hidden></div>
+  </template>
+
+  <template id="finish">
+    <section class="finish" aria-labelledby="finish-title">
+      <div class="finish-copy">
+        <p class="label"><span class="pip" aria-hidden="true"></span> All five locks open</p>
+        <h1 id="finish-title" tabindex="-1">Vault<br><em>unlocked!</em></h1>
+        <p class="finish-time" hidden></p>
+        <div class="form-actions">
+          <button type="button" class="button replay">Play again <span aria-hidden="true">↻</span></button>
+          <a class="button secondary" href="index.html">Back to Pixel Planet</a>
+        </div>
+      </div>
+      <article class="letter" aria-labelledby="letter-title">
+        <div class="letter-stamp" aria-hidden="true">✦</div>
+        <h2 id="letter-title">Happy birthday!</h2>
+        <p class="letter-body"></p>
+      </article>
+    </section>
+  </template>
+</body>
+</html>

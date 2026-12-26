@@ -129,6 +129,27 @@
       color: var(--text); min-height: 40px; display: inline-flex; align-items: center; gap: 6px;
     }
     .hubnav a:hover { border-color: var(--accent); }
+    .app-title { display: flex; align-items: center; gap: 12px; }
+    .app-mark {
+      width: 54px; height: 54px; flex: 0 0 auto; border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(8, 11, 10, 0.22);
+    }
+    .game-card.happishows {
+      color: #f7faf7; border-color: #3b7641;
+      background: radial-gradient(circle at 90% 0%, rgba(101,242,91,.22), transparent 38%), linear-gradient(145deg, #19241b, #080b0a);
+      box-shadow: 0 14px 32px rgba(8, 11, 10, .22);
+    }
+    .game-card.happishows .tag { color: #102012; background: #b8ffb0; }
+    .game-card.happishows .reacts { border-top-color: rgba(255,255,255,.16); }
+    .game-card.happishows .react { color: #f7faf7; border-color: #344238; background: rgba(255,255,255,.07); }
+    .game-card.happishows .react.on { color: #1f2a3d; background: #ffe9f2; border-color: #ff6ba6; }
+    .game-card.birthday-vault {
+      color: #211b2d;
+      border-color: #8768c5;
+      background: radial-gradient(circle at top right, #ffdf76 0 46px, transparent 47px), linear-gradient(145deg, #fff3cb, #e6d9ff);
+    }
+    .game-card.birthday-vault .tag { color: #332153; background: #e1d2fb; }
+    .game-card.birthday-vault .btn { color: #211b2d; background: #ffdd61; border: 1.5px solid #211b2d; }
   </style>
 </head>
 <body>
@@ -139,10 +160,30 @@
 
     <nav class="hubnav">
       <a href="dashboard.html">📊 What's popular</a>
-      <a href="movie.html">🎬 The Movie</a>
       <a href="safety.html">🛡️ Safe &amp; private</a>
     </nav>
     <section class="grid" aria-label="Game list">
+      <article class="game-card birthday-vault">
+        <h2>🎂 The Birthday Vault</h2>
+        <span class="tag">Puzzle Adventure</span>
+        <p>Crack five locks, collect four clue pieces, and open a birthday surprise.</p>
+        <div class="actions">
+          <a class="btn" href="birthday-vault.html">Play Birthday Vault</a>
+        </div>
+      </article>
+
+      <article class="game-card happishows">
+        <div class="app-title">
+          <img class="app-mark" src="happishows-icon.svg" alt="HappiShows green smiley icon">
+          <h2>HappiShows</h2>
+        </div>
+        <span class="tag">Movie Studio</span>
+        <p>Step into your own streaming service. Make a profile, publish local movies and series, and host a big private premiere. 🎬☻</p>
+        <div class="actions">
+          <a class="btn" href="happishows.html">Open HappiShows</a>
+        </div>
+      </article>
+
       <article class="game-card">
         <h2>The Space Out There</h2>
         <span class="tag">Astronomy Explorer</span>
