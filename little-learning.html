@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- blob:/data: on img-src only, so a page he writes can carry a picture
+       chosen from the iPad. Nothing is ever fetched from anywhere else. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noai, noimageai">
+  <meta name="theme-color" content="#f3f8ff">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="little-learning.css">
+  <script src="little-learning-data.js" defer></script>
+  <script src="little-learning.js" defer></script>
+  <title>Little Learning · Pixel Planet</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the lessons</a>
+  <div class="wrap">
+    <a class="back" href="index.html"><span aria-hidden="true">←</span> Pixel Planet</a>
+
+    <div class="titlebar">
+      <h1 class="brand">Little Learning</h1>
+      <p class="tagline">A website that teaches you things. Pick something and find out about it &mdash; then write a page of your own and teach somebody else.</p>
+    </div>
+
+    <nav class="cats" id="cats" role="tablist" aria-label="Subjects"></nav>
+
+    <main id="main"></main>
+
+    <noscript>
+      <p class="empty">Little Learning needs JavaScript switched on.</p>
+    </noscript>
+  </div>
+</body>
+</html>

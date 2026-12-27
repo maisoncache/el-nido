@@ -1,0 +1,293 @@
+/* Little Learning
+ *
+ * The look is taken from the drawing this was designed on: a felt-tip title
+ * with a line ruled under it, categories written inside angle brackets like
+ * HTML tags, and subjects in hand-drawn boxes laid out in a grid. The wobbly
+ * borders are deliberate. It should look like the paper it came from.
+ */
+
+:root {
+  --bg: #f3f8ff;
+  --card: #ffffff;
+  --text: #1f2a3d;
+  --accent: #2f6df3;
+  --accent-2: #00a7b3;
+  --ink: #7b3f2e;          /* the brown marker on the original page */
+  --muted: #5d6b82;
+  --line: #d4def0;
+  --made: #8768c5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0 16px 72px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+
+.wrap { max-width: 880px; margin: 0 auto; }
+
+a { color: var(--accent); }
+
+.skip {
+  position: absolute; left: -9999px;
+  background: #fff; padding: 10px 14px; border-radius: 8px;
+}
+.skip:focus { left: 12px; top: 12px; z-index: 50; }
+
+.back {
+  display: inline-block; margin: 14px 0 6px;
+  color: var(--muted); text-decoration: none; font-weight: bold;
+  padding: 8px 2px; min-height: 44px; line-height: 28px;
+}
+.back:hover, .back:focus { color: var(--accent); }
+
+/* ---- the title, as it was drawn: marker, with a rule under it ---- */
+.titlebar { text-align: center; margin: 4px 0 6px; }
+h1.brand {
+  display: inline-block;
+  margin: 0;
+  font-size: clamp(2rem, 8vw, 3rem);
+  letter-spacing: 0.5px;
+  color: var(--ink);
+  border-bottom: 5px solid var(--ink);
+  border-radius: 0 0 40% 6% / 0 0 100% 60%;
+  padding: 0 10px 4px;
+}
+.tagline {
+  margin: 10px auto 0; max-width: 34em;
+  color: var(--muted); font-size: 1.02rem;
+}
+.byline {
+  margin: 4px 0 0; color: var(--made); font-weight: bold; font-size: .9rem;
+}
+
+/* ---- category tabs, written as <Science> like on the page ---- */
+.cats {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  justify-content: center; margin: 20px 0 22px;
+}
+.cat {
+  font-family: "Courier New", monospace;
+  font-size: 1.05rem; font-weight: bold;
+  color: var(--ink); background: transparent;
+  border: 3px solid var(--ink);
+  border-radius: 14px 9px 16px 8px / 9px 16px 8px 14px;
+  padding: 11px 16px; min-height: 48px;
+  cursor: pointer;
+}
+.cat:hover { background: #fff; }
+.cat[aria-selected="true"] {
+  background: var(--ink); color: #fff;
+}
+.cat.mine { color: var(--made); border-color: var(--made); }
+.cat.mine[aria-selected="true"] { background: var(--made); color: #fff; }
+
+/* ---- the grid of subject boxes, as drawn ---- */
+.grid {
+  display: grid; gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+.box {
+  display: flex; flex-direction: column; gap: 6px;
+  text-align: left;
+  min-height: 132px; padding: 16px;
+  background: var(--card);
+  color: var(--text);
+  border: 3px solid var(--ink);
+  /* uneven corners so it reads as drawn rather than printed */
+  border-radius: 18px 10px 22px 12px / 12px 22px 10px 18px;
+  font: inherit; cursor: pointer;
+  box-shadow: 3px 4px 0 rgba(123, 63, 46, .13);
+}
+.box:hover, .box:focus { transform: translate(-1px, -2px); box-shadow: 4px 6px 0 rgba(123,63,46,.2); }
+.box .ico { font-size: 1.9rem; line-height: 1; }
+.box .nm { font-size: 1.22rem; font-weight: bold; }
+.box .bl { color: var(--muted); font-size: .94rem; }
+.box.make {
+  align-items: center; justify-content: center; text-align: center;
+  border-style: dashed; color: var(--made); border-color: var(--made);
+  background: #fbf8ff;
+}
+.box.make .ico { font-size: 2.3rem; }
+.box.make .nm { color: var(--made); }
+.box.mine { border-color: var(--made); }
+.madetag {
+  align-self: flex-start; margin-top: 2px;
+  background: #efe6ff; color: #4a327a;
+  border-radius: 999px; padding: 3px 10px;
+  font-size: .76rem; font-weight: bold;
+}
+
+/* ---- a lesson page ---- */
+.lesson h2.ltitle {
+  font-size: clamp(1.7rem, 6vw, 2.4rem); margin: 10px 0 2px; color: var(--ink);
+}
+.big {
+  margin: 16px 0; padding: 18px 20px;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 20px 10px 22px 12px / 12px 22px 10px 20px;
+  font-size: clamp(1.2rem, 4.4vw, 1.6rem); font-weight: bold; line-height: 1.35;
+}
+.big .why { display: block; margin-top: 10px; font-size: .92rem; font-weight: normal; color: var(--muted); }
+
+h3.sec {
+  margin: 30px 0 12px; font-size: 1.22rem; color: var(--ink);
+  border-bottom: 3px solid var(--line); padding-bottom: 6px;
+}
+
+.cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.fact {
+  background: #fff; border: 2px solid var(--line); border-left: 6px solid var(--accent);
+  border-radius: 12px; padding: 13px 15px;
+}
+.fact.odd { border-left-color: #e2a32d; }
+.fact .src {
+  display: block; margin-top: 8px; font-size: .78rem; color: var(--muted);
+}
+.fact .src a { color: var(--muted); }
+
+.words { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.words li { background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 12px 15px; }
+.words b { color: var(--ink); }
+
+/* ---- the interactive bit in the middle of each lesson ---- */
+.widget {
+  background: #fff; border: 3px solid var(--ink);
+  border-radius: 20px 12px 22px 10px / 10px 22px 12px 20px;
+  padding: 14px; margin: 8px 0 4px;
+}
+.widget .hint { margin: 0 0 10px; color: var(--muted); font-size: .92rem; }
+.wrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; justify-content: center; }
+.pbtn {
+  border: 2px solid transparent; background: none; cursor: pointer;
+  padding: 4px; border-radius: 12px; font: inherit;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  min-width: 56px; min-height: 56px;
+}
+.pbtn:hover, .pbtn:focus, .pbtn[aria-pressed="true"] { border-color: var(--ink); background: #fff8f2; }
+.pbtn .dot { border-radius: 50%; display: block; }
+.pbtn .lbl { font-size: .74rem; font-weight: bold; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.chip {
+  border: 2px solid var(--line); background: #fff; border-radius: 10px;
+  padding: 10px 14px; min-height: 44px; font: inherit; font-weight: bold; cursor: pointer;
+}
+.chip:hover, .chip:focus, .chip[aria-pressed="true"] { border-color: var(--ink); background: #fff8f2; }
+
+.ptable { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 6px; }
+.el {
+  aspect-ratio: 1; border: 2px solid var(--line); background: #fff;
+  border-radius: 9px; cursor: pointer; font: inherit;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 56px; padding: 2px;
+}
+.el .z { font-size: .64rem; color: var(--muted); }
+.el .sym { font-size: 1.22rem; font-weight: bold; }
+.el:hover, .el:focus, .el[aria-pressed="true"] { border-color: var(--ink); background: #fff8f2; }
+
+.readout {
+  margin-top: 12px; padding: 12px 14px; background: #fbfdff;
+  border: 2px dashed var(--line); border-radius: 12px; min-height: 64px;
+}
+.readout h4 { margin: 0 0 4px; color: var(--ink); }
+.readout p { margin: 4px 0; }
+.readout .pick { color: var(--muted); font-style: italic; }
+
+.map { width: 100%; height: auto; display: block; touch-action: manipulation; }
+.map .land { fill: #cfe3c9; stroke: var(--ink); stroke-width: 2.2; cursor: pointer; }
+.map .land:hover, .map .land:focus, .map .land[aria-pressed="true"] { fill: #9fcf95; outline: none; }
+.map .sea { fill: #dceaf8; }
+
+.tl { display: grid; gap: 8px; }
+.tlbar {
+  display: flex; align-items: center; gap: 10px;
+  border: 2px solid var(--line); background: #fff; border-radius: 12px;
+  padding: 10px 14px; min-height: 52px; font: inherit; cursor: pointer; text-align: left;
+}
+.tlbar:hover, .tlbar:focus, .tlbar[aria-pressed="true"] { border-color: var(--ink); background: #fff8f2; }
+.tlbar .swatch { width: 14px; height: 38px; border-radius: 4px; flex: 0 0 auto; }
+.tlbar .when { margin-left: auto; color: var(--muted); font-size: .86rem; white-space: nowrap; }
+
+/* ---- quiz: no score, no "wrong" ---- */
+.quiz { display: grid; gap: 14px; }
+.q { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.q .qt { font-weight: bold; margin: 0 0 10px; }
+.q .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt {
+  border: 2px solid var(--line); background: #fff; border-radius: 10px;
+  padding: 10px 14px; min-height: 44px; font: inherit; cursor: pointer;
+}
+.opt:hover, .opt:focus { border-color: var(--accent); }
+.opt.yes { border-color: #2e8b57; background: #e8f7ee; font-weight: bold; }
+.opt.not { border-color: var(--line); background: #f4f6fa; color: var(--muted); }
+.qwhy { margin: 10px 0 0; padding: 10px 12px; background: #f1f7ff; border-radius: 10px; font-size: .95rem; }
+
+/* ---- go further, sources ---- */
+.go { display: flex; flex-wrap: wrap; gap: 10px; }
+.go a {
+  display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
+  border-radius: 10px; padding: 11px 15px; min-height: 44px; font-weight: bold;
+}
+.go a span { display: block; font-size: .78rem; font-weight: normal; opacity: .88; }
+.go a:hover { background: #1f57cc; }
+
+.sources { font-size: .9rem; color: var(--muted); }
+.sources ol { margin: 6px 0 0; padding-left: 22px; }
+.sources li { margin-bottom: 4px; }
+
+/* ---- making a page ---- */
+.form { display: grid; gap: 14px; max-width: 620px; }
+.field { display: grid; gap: 5px; }
+.field label { font-weight: bold; }
+.field .help { color: var(--muted); font-size: .88rem; }
+input[type=text], textarea, select {
+  font: inherit; padding: 11px 12px; min-height: 46px;
+  border: 2px solid var(--line); border-radius: 10px; background: #fff; color: var(--text);
+  width: 100%;
+}
+textarea { min-height: 84px; resize: vertical; }
+input:focus, textarea:focus, select:focus { outline: 3px solid #bcd3ff; border-color: var(--accent); }
+
+.btn {
+  font: inherit; font-weight: bold; cursor: pointer;
+  border-radius: 10px; padding: 12px 18px; min-height: 48px;
+  border: 2px solid var(--accent); background: var(--accent); color: #fff;
+}
+.btn:hover { background: #1f57cc; }
+.btn.ghost { background: #fff; color: var(--accent); }
+.btn.ghost:hover { background: #eef4ff; }
+.btn.warn { border-color: #b4453a; background: #fff; color: #b4453a; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.rowlist { display: grid; gap: 8px; }
+.rowlist .ri { display: flex; gap: 8px; align-items: flex-start; }
+.rowlist .ri textarea { flex: 1; min-height: 60px; }
+.del {
+  font: inherit; cursor: pointer; border: 2px solid var(--line); background: #fff;
+  border-radius: 10px; min-width: 46px; min-height: 46px; color: #b4453a; font-weight: bold;
+}
+
+.empty {
+  background: #fff; border: 2px dashed var(--line); border-radius: 14px;
+  padding: 22px; text-align: center; color: var(--muted);
+}
+
+.toast {
+  position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%);
+  background: var(--text); color: #fff; padding: 12px 18px; border-radius: 12px;
+  font-weight: bold; z-index: 40; max-width: 92vw;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+  .box:hover, .box:focus { transform: none; }
+}
